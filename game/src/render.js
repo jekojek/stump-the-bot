@@ -40,6 +40,15 @@ function renderInit() {
   el('btn-start').addEventListener('click', () => {
     ensureAudio();
     Sfx.click();
+    // The start screen doubles as Help (the ? button opens it mid-game).
+    // Starting fresh is only right when no game is running; mid-game the
+    // same button resumes the game exactly where it was.
+    if (gameState === 'start') startGame();
+    else resumeGame();
+  });
+  el('btn-restart').addEventListener('click', () => {
+    ensureAudio();
+    Sfx.click();
     startGame();
   });
   el('btn-surprise').addEventListener('click', () => {
@@ -154,13 +163,25 @@ function renderEntryEnabled(enabled) {
 
 // ---- board ----------------------------------------------------------------
 
+// Every flip runs on a timer, and a restart can land while one is still
+// pending. The session number invalidates those timers: renderClearBoard
+// bumps it, and each pending flip checks it before touching the board, so a
+// stale flip can never land on a fresh round.
+let revealSession = 0;
+
 function renderClearBoard() {
+  revealSession += 1;
   for (let r = 0; r < ROWS; r += 1) {
     for (let c = 0; c < COLS; c += 1) {
       const tile = tileEls[r][c];
       tile.className = 'tile';
       tile.querySelector('.tile-front').textContent = '';
-      tile.querySelector('.tile-back').textContent = '';
+      // The back face keeps its colour class unless it is reset too: a tile
+      // that was grey last round and green this round would carry both, and
+      // the grey rule (declared last) would win and show the wrong colour.
+      const back = tile.querySelector('.tile-back');
+      back.className = 'tile-face tile-back';
+      back.textContent = '';
     }
   }
 }
@@ -171,7 +192,9 @@ function renderClearBoard() {
 function renderReveal(row, guess, marks, instant, onDone) {
   let greenStep = 0;
   const tiles = tileEls[row];
+  const session = revealSession;
   const applyTile = (c) => {
+    if (session !== revealSession) return;
     const tile = tiles[c];
     const mark = marks[c];
     tile.querySelector('.tile-front').textContent = guess[c].toUpperCase();
@@ -205,6 +228,11 @@ function renderReveal(row, guess, marks, instant, onDone) {
 
 // ---- HUD ------------------------------------------------------------------
 
+// Counts the score animations renderScore has started. A restart starts a
+// fresh count-up; the session number stops the old animation loop from
+// overwriting the new score mid-flight (see renderScore).
+let scoreSession = 0;
+
 function renderScore(value) {
   const node = el('score-num');
   const from = Number(node.dataset.value || 0);
@@ -215,7 +243,12 @@ function renderScore(value) {
     node.textContent = String(value);
     return;
   }
-  juiceCountUp(from, value, (v) => { node.textContent = String(v); });
+  // A restart starts a fresh count-up; the session number stops the old
+  // animation loop from overwriting the new score mid-flight.
+  const session = ++scoreSession;
+  juiceCountUp(from, value, (v) => {
+    if (session === scoreSession) node.textContent = String(v);
+  });
 }
 
 function renderRound(n) {
@@ -261,6 +294,15 @@ function renderShow(screen) {
   }
   el('hud').classList.toggle('hidden', screen === 'start');
   el('botbar').classList.toggle('hidden', screen === 'start');
+  if (screen === 'start') {
+    // The start screen is also the Help screen. Fresh load: it starts a
+    // game. Opened mid-game (? button): the big button resumes, and a
+    // separate restart is offered — restarting must be a deliberate choice,
+    // never the accidental price of reading the rules.
+    const inGame = gameState !== 'start';
+    el('btn-start').textContent = inGame ? 'RESUME GAME' : 'START — ROUND 1';
+    el('btn-restart').classList.toggle('hidden', !inGame);
+  }
   if (screen === 'play') renderEntryEnabled(gameState === 'pick');
 }
 

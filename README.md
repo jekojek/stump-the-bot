@@ -6,9 +6,9 @@
 
 **You pick the word. The bot guesses. Survive 6 guesses to stump it.**
 
-Most word games make you guess the word. This one flips the table: you choose a secret 5-letter word, and a real entropy-solving bot tries to find it. Every guess it survives is +100 points; stump it and the round is worth 750. Six rounds, then your rank — from BOT BAIT to UNSTUMPABLE.
+Most word games make you guess the word. This one flips the table: you choose a secret 5-letter word, and a real solving bot tries to find it. Every guess it survives is +100 points; stump it and the round is worth 750. Six rounds, then your rank — from BOT BAIT to UNSTUMPABLE.
 
-The bot is a genuine solver, not a scripted pretender: it picks each guess by maximum expected information gain over the words still possible, with a precomputed best opener (RATES). It solves the average word in about 3.4 guesses — and only 5 words in the whole 2,111-word list survive all six. Picking a word that lasts is the skill.
+The bot is a genuine solver, not a scripted pretender: it picks each guess to minimise the expected number of words left, with a precomputed best opener (RATES). It solves the average word in about 3.4 guesses — and only 5 words in the whole 2,111-word list survive all six. Picking a word that lasts is the skill.
 
 ## Run it
 

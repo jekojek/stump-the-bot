@@ -43,6 +43,13 @@ function saveBest(value) {
 // ---- game flow --------------------------------------------------------------
 
 function startGame() {
+  // A restart while the bot is thinking must cancel that thinking: the
+  // pending timer belongs to the old game, and if it fires it guesses
+  // against the new round's state and corrupts it.
+  if (botTimer !== null) {
+    clearTimeout(botTimer);
+    botTimer = null;
+  }
   round = 1;
   score = 0;
   streak = 0;
@@ -53,6 +60,15 @@ function startGame() {
   startRound();
   renderShow('play');
   renderMessage('Pick a secret word — or hit SURPRISE ME.', 'info');
+}
+
+// Back from the Help screen (the ? button) without restarting: show the
+// screen the game was on — the round result if a round just ended, the
+// final score if the game is over, the board otherwise.
+function resumeGame() {
+  if (gameState === 'round') renderShow('round');
+  else if (gameState === 'end') renderShow('end');
+  else renderShow('play');
 }
 
 function startRound() {
@@ -130,10 +146,15 @@ function botStep(instant, onDone) {
   guesses.push({ word: guess, marks });
   renderReveal(n, guess, marks, instant, () => {
     if (guess === secret) {
+      // Solved: the bot narrowed it to the one word it found, so the
+      // counter lands on 1 instead of staying where the last miss left it.
+      candidates = [secret];
+      renderCandidatesLeft(1, WORDS.length);
       finishRound(false);
     } else {
       candidates = filterCandidates(candidates, guess, patternKey(guess, secret));
       renderCandidatesLeft(candidates.length, WORDS.length);
+      renderMessage('The bot missed — +' + (guesses.length * 100) + ' so far this round.', 'good');
       if (guesses.length >= GUESSES_PER_ROUND) finishRound(true);
     }
     if (onDone) onDone();

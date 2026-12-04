@@ -1,4 +1,7 @@
-// bot.js — the guessing bot: a real entropy solver over the word list.
+// bot.js — the guessing bot: a real solver over the word list. Each guess is
+// the word that minimises the expected number of words left after the answer
+// (the expected-remaining objective in expectedRemaining below — not a
+// Shannon-entropy objective).
 //
 // How it thinks, in one line: every guess is the word that splits the words
 // still possible into the most even piles, so each answer — green, yellow or

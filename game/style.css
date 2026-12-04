@@ -208,6 +208,28 @@ html, body {
 #btn-lock:hover, .big:hover { background: #bef264; }
 button:disabled { opacity: 0.4; cursor: default; }
 
+.linklike {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+  font-family: inherit;
+}
+.linklike:hover { color: #cbd5e1; }
+
+/* Screenshot scenes: the round and end results dock to the bottom instead of
+   covering the middle, so the board with the bot's guesses stays visible
+   above the panel. Live play keeps the centred panel. */
+.shot-results-docked #screen-round,
+.shot-results-docked #screen-end { align-items: flex-end; padding-bottom: 20px; background: rgba(6, 8, 20, 0.35); }
+.shot-results-docked #screen-round .panel,
+.shot-results-docked #screen-end .panel { padding: 18px 24px; }
+.shot-results-docked #screen-round .panel h2,
+.shot-results-docked #screen-end .panel h2 { font-size: 32px; }
+
 .msg {
   min-height: 22px;
   margin: 12px 0 0;

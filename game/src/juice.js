@@ -132,12 +132,26 @@ function juiceCountUp(from, to, onFrame, done) {
   }
   const start = performance.now();
   const dur = 500;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    onFrame(to);
+    if (done) done();
+  };
   const tick = (now) => {
-    const t = Math.min(1, (now - start) / dur);
+    if (finished) return;
+    // Clamped both ways: a frame timestamp can land before `start` (the
+    // frame the callback belongs to started before this count-up did), and
+    // without the lower clamp the value briefly dips below `from`.
+    const t = Math.max(0, Math.min(1, (now - start) / dur));
     const eased = 1 - Math.pow(1 - t, 3);
     onFrame(Math.round(from + (to - from) * eased));
     if (t < 1) requestAnimationFrame(tick);
-    else if (done) done();
+    else finish();
   };
   requestAnimationFrame(tick);
+  // Safety net: if animation frames stall (background tab, headless capture),
+  // the value still lands instead of freezing mid-count.
+  setTimeout(finish, dur + 100);
 }

@@ -63,6 +63,9 @@ function stagePlay() {
 function stageStump() {
   startGame();
   playRoundSync('wound');
+  // Dock the result panel to the bottom so all six guesses stay visible
+  // above it in the frame.
+  document.body.classList.add('shot-results-docked');
 }
 
 function stageEnd() {
@@ -73,4 +76,7 @@ function stageEnd() {
     if (i < words.length - 1) nextRound();
   }
   endGame();
+  // Dock the final panel to the bottom so the last round's board stays
+  // visible above it in the frame.
+  document.body.classList.add('shot-results-docked');
 }
