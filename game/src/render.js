@@ -209,6 +209,12 @@ function renderScore(value) {
   const node = el('score-num');
   const from = Number(node.dataset.value || 0);
   node.dataset.value = String(value);
+  // In a screenshot scene the score lands at once: a count-up caught
+  // mid-flight would disagree with the final panel in the same frame.
+  if (document.body.classList.contains('shot')) {
+    node.textContent = String(value);
+    return;
+  }
   juiceCountUp(from, value, (v) => { node.textContent = String(v); });
 }
 
@@ -248,7 +254,9 @@ function renderShakeBoard() {
 // ---- screens ---------------------------------------------------------------
 
 function renderShow(screen) {
-  for (const name of ['start', 'play', 'round', 'end']) {
+  // The play screen is the page itself (board + entry); start, round and end
+  // are overlays on top of it. Showing 'play' means hiding all three.
+  for (const name of ['start', 'round', 'end']) {
     el('screen-' + name).classList.toggle('hidden', name !== screen);
   }
   el('hud').classList.toggle('hidden', screen === 'start');

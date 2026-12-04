@@ -32,6 +32,12 @@ html, body {
 
 .hidden { display: none !important; }
 
+/* Screenshot scenes (shots.js) run with ?shot=: no transitions, no count-up
+   mid-flight — the frame must show the finished state, not a moment of one. */
+.shot .tile-inner { transition: none !important; }
+.shot #left-bar { transition: none !important; }
+.shot #thinking.on { animation: none !important; }
+
 /* ---- HUD ---- */
 #hud {
   display: flex;

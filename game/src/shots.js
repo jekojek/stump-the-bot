@@ -13,9 +13,13 @@
 //           and the STUMPED! panel. Secret: WOUND (one of five words in the
 //           list the bot never solves).
 //   end   — a whole six-round game, played out: CRANE, JAZZY, WOUND, PIZZA,
-//           BOXER, VIVID — 300 + 300 + 750 + 200 + 400 + 400 = 2,350 points,
-//           rank BOT BOTHERER.
+//           BOXER, VIVID — 300 + 300 + 750 + 200 + 400 + 300 = 2,250 points,
+//           rank BOT BOTHERER (verified against the 2,111-word list).
 function stageShot(name) {
+  // Shot mode: tiles land flipped, the score lands at once (see style.css
+  // and renderScore) — the frame shows the finished state, not a moment of
+  // a transition the headless capture would freeze mid-flight.
+  document.body.classList.add('shot');
   if (name === 'play') return stagePlay();
   if (name === 'stump') return stageStump();
   if (name === 'end') return stageEnd();
