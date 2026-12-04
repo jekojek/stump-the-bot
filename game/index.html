@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUMP THE BOT — you pick the word, the bot guesses</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="juice" aria-hidden="true"></canvas>
+
+  <header id="hud">
+    <div class="hud-item">ROUND <b id="round-num">1</b>/6</div>
+    <div class="hud-item score">SCORE <b id="score-num" data-value="0">0</b></div>
+    <div class="hud-item">STREAK <b id="streak-num">0</b></div>
+    <div class="hud-buttons">
+      <button id="btn-sound" type="button">SOUND ON</button>
+      <button id="btn-juice" type="button">JUICE ON</button>
+      <button id="btn-help" type="button">?</button>
+    </div>
+  </header>
+
+  <div id="botbar">
+    <div class="botbar-line">THE BOT HAS <b id="left-num">2111</b> <span id="left-label">WORDS LEFT</span></div>
+    <div class="confidence"><div id="left-bar"></div></div>
+    <div id="thinking"></div>
+  </div>
+
+  <div id="board-wrap">
+    <div id="board" aria-label="The bot's guesses"></div>
+  </div>
+
+  <div id="entry">
+    <div class="entry-label">YOUR SECRET WORD</div>
+    <div id="slots" aria-label="Your secret word"></div>
+    <div id="keyboard" aria-label="Letter keyboard"></div>
+    <div class="entry-buttons">
+      <button id="btn-surprise" type="button">SURPRISE ME</button>
+      <button id="btn-lock" type="button">LOCK IT IN</button>
+    </div>
+    <p id="msg" class="msg" role="status"></p>
+  </div>
+
+  <div id="screen-start" class="overlay">
+    <div class="panel">
+      <h1>STUMP<br>THE BOT</h1>
+      <p class="tagline">You pick the word. The bot guesses.<br>Survive 6 guesses to stump it.</p>
+      <ol class="howto">
+        <li><b>1.</b> Pick a secret 5-letter word — click the letters, or SURPRISE ME.</li>
+        <li><b>2.</b> The bot guesses. Green = right letter, right spot. Yellow = in the word, wrong spot. Grey = not in it.</li>
+        <li><b>3.</b> Each guess you survive is +100. Stump the bot: +750. Six rounds — how sneaky are you?</li>
+      </ol>
+      <p class="controls">Controls: click the letters, or type on your keyboard. Enter locks in, Backspace erases.</p>
+      <button id="btn-start" type="button" class="big">START — ROUND 1</button>
+      <p class="best">BEST SCORE: <b id="best-start">0</b> &nbsp;·&nbsp; A complete game: 6 rounds, then your rank.</p>
+    </div>
+  </div>
+
+  <div id="screen-round" class="overlay hidden">
+    <div class="panel">
+      <h2 id="round-title">STUMPED!</h2>
+      <p id="round-secret"></p>
+      <p id="round-points" class="points"></p>
+      <p id="round-tip" class="tip"></p>
+      <p id="round-total" class="total"></p>
+      <button id="btn-next" type="button" class="big">NEXT ROUND</button>
+    </div>
+  </div>
+
+  <div id="screen-end" class="overlay hidden">
+    <div class="panel">
+      <h2>FINAL SCORE</h2>
+      <p id="final-score" class="final-score">0</p>
+      <p id="final-rank" class="final-rank"></p>
+      <p id="final-line" class="tip"></p>
+      <p id="final-best" class="best"></p>
+      <button id="btn-again" type="button" class="big">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+
+<script src="./src/random.js"></script>
+<script src="./src/words.js"></script>
+<script src="./src/feedback.js"></script>
+<script src="./src/bot.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/juice.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
